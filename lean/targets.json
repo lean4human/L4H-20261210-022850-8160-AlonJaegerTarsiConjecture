@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-022850-8160-AlonJaegerTarsiConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be any field with $|F|\\geq 4$, let $n$ be any nonnegative integer, and let $A\\in M_n(F)$ be a nonsingular matrix, so $\\det A\\ne 0$. Prove or disprove that there exists a vector $x\\in F^n$ such that\n$$\\forall i\\in\\{1,\\ldots,n\\},\\qquad x_i\\ne 0\\quad\\text{and}\\quad (Ax)_i\\ne 0.$$\n\nThe paper restates the Alon–Jaeger–Tarsi conjecture as Conjecture 27. It records that Conjecture 26 implies Conjecture 27 and that Nagy and Pach proved the prime-field case for sufficiently large primes. The fixed TrureTuring counterexample over the three-element field $\\mathbb F_3$ refutes the disjunction of Conjectures 4 and 28, which concern bounds on hypergraph polynomials. The full assertion of Conjecture 27 includes every field with at least four elements, including small finite fields, and remains the target here.",
+          "title": "Alon–Jaeger–Tarsi conjecture",
+          "value": "The conjecture asks whether every invertible linear map of a finite-dimensional vector space over a field with at least four elements sends some vector with no zero coordinates to another vector with no zero coordinates. Anholcer et al. record its connection with permanent rank through Conjecture 26."
+        },
+        "zh": {
+          "statement": "设 $F$ 是任意满足 $|F|\\geq 4$ 的域，$n$ 是任意非负整数，$A\\in M_n(F)$ 是非奇异矩阵，即 $\\det A\\ne 0$。证明或否证存在向量 $x\\in F^n$，使得\n$$\\forall i\\in\\{1,\\ldots,n\\},\\qquad x_i\\ne 0\\quad\\text{且}\\quad (Ax)_i\\ne 0.$$\n\n论文将 Alon–Jaeger–Tarsi 猜想重述为猜想 27，其中记载猜想 26 蕴含猜想 27，Nagy 与 Pach 已证明充分大素数域上的情形。TrureTuring 的固定的三元素域 $\\mathbb F_3$ 上的反例否证了关于超图多项式界的猜想 4 与 28 的析取。猜想 27 的完整断言涵盖所有至少含四个元素的域，包括较小的有限域，本题以该完整断言为目标。",
+          "title": "Alon–Jaeger–Tarsi 猜想",
+          "value": "该猜想询问在至少含四个元素的域上，有限维向量空间的每个可逆线性映射是否都将某个所有坐标非零的向量映射为另一个所有坐标非零的向量。Anholcer 等记录了该猜想经由猜想 26 与矩阵积和式秩之间的联系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "François Jaeger",
+          "Michael Tarsi"
+        ],
+        "locator": "arXiv:2501.00157v2, end of Section 4, Conjecture 27, printed and PDF p. 19.",
+        "path": "README.md",
+        "prior_credit": "The conjecture is attributed to Noga Alon, François Jaeger, and Michael Tarsi. The fixed restatement is by the nine authors Marcin Anholcer, Bartłomiej Bosek, Grzegorz Gutowski, Michał Lasoń, Jakub Przybyło, Oriol Serra, Michał Tuczyński, Lluís Vena, and Mariusz Zając. Their reference [5] is the 1989 article by Alon and Tarsi. The paper credits János Nagy and Péter Pál Pach with solving the case of sufficiently large primes, referring to [20]. TrureTuring’s fixed counterexample over ZMod 3 gives the refutation for Conjectures 4 and 28.",
+        "revision": "078831815bd2a04834f6f9e862cdc168a00edbd8",
+        "sha256": "9bc12ac343d9ded5d45d2c5d039acedabeb7e68a8e1395c20f1aac4d346006b5"
+      },
+      "state": "preparing",
+      "target_digest": "fde679c37288d5f64bda87ee6f3c4e74b9be6751246715d0e78ba1744ee8e5bd"
+    }
+  }
 }
