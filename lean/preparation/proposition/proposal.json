@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be any field with $|F|\\geq 4$",
+      "id": "field-cardinality",
+      "lean_fragment": "(4 : Cardinal) ≤ Cardinal.mk F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $n$ be any nonnegative integer, and let $A\\in M_n(F)$ be a nonsingular matrix",
+      "id": "finite-square-matrix",
+      "lean_fragment": "∀ (F : Type) [Field F] (n : ℕ) (A : Matrix (Fin n) (Fin n) F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonsingular matrix, so $\\det A\\ne 0$",
+      "id": "nonsingularity",
+      "lean_fragment": "A.det ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a vector $x\\in F^n$ such that",
+      "id": "vector-witness",
+      "lean_fragment": "∃ x : Fin n → F,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\forall i\\in\\{1,\\ldots,n\\},\\qquad x_i\\ne 0\\quad\\text{and}\\quad (Ax)_i\\ne 0.$$",
+      "id": "coordinatewise-nonvanishing",
+      "lean_fragment": "∀ i : Fin n, x i ≠ 0 ∧ (A.mulVec x) i ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-078831815bd2a04834f6f9e862cdc168a00edbd8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition captures the full finite-dimensional existence assertion, including all field sizes at least four, both coordinatewise conditions and the harmless zero-dimensional case. Its resolution requires a proof or disproof of the entire universal assertion.",
+      "credit": "Conjecture 27 in Anholcer, Bosek, Gutowski, Lasoń, Przybyło, Serra, Tuczyński, Vena and Zając, arXiv:2501.00157v2 p. 19, attributes the conjecture by name to Alon–Jaeger–Tarsi. Reference [5] is Alon and Tarsi (1989), used as a source year. Nagy and Pach [20] are credited with the sufficiently-large-prime case. The supplied fixed TrureTuring result concerns Conjectures 4 and 28 over ZMod 3.",
+      "motivation": "The named conjecture asks whether an arbitrary invertible linear map over a field of at least four elements can carry a vector with all coordinates nonzero to another such vector. The paper connects this question to Kahn’s permanent rank conjecture.",
+      "statement": "Let $F$ be any field with $|F|\\geq 4$, let $n$ be any nonnegative integer, and let $A\\in M_n(F)$ be a nonsingular matrix, so $\\det A\\ne 0$. Prove or disprove that there exists a vector $x\\in F^n$ such that\n$$\\forall i\\in\\{1,\\ldots,n\\},\\qquad x_i\\ne 0\\quad\\text{and}\\quad (Ax)_i\\ne 0.$$\n\nThe paper restates the Alon–Jaeger–Tarsi conjecture as Conjecture 27. It records that Conjecture 26 implies Conjecture 27 and that Nagy and Pach proved the prime-field case for sufficiently large primes. The fixed TrureTuring counterexample over the three-element field $\\mathbb F_3$ refutes the disjunction of Conjectures 4 and 28, which concern bounds on hypergraph polynomials. The full assertion of Conjecture 27 includes every field with at least four elements, including small finite fields, and remains the target here.",
+      "title": "Alon–Jaeger–Tarsi conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标保留完整的域大小条件、任意有限维、非奇异矩阵以及同一个向量及其像的逐坐标非零要求，包含零维的自动成立情形。需证明或否证整个全称存在性命题。",
+      "credit": "Anholcer 等九位作者在 arXiv:2501.00157v2 第 19 页猜想 27 重述 Alon–Jaeger–Tarsi 猜想。参考文献 [5] 为 Alon 与 Tarsi 的 1989 年论文，此为可核实的被引文献年份。原文记载 Nagy 和 Pach 已解决充分大素数情形。TrureTuring 固定声明的三元素域超图反例归属于猜想 4 与 28。",
+      "motivation": "该猜想询问至少含四个元素的域上，任意有限维可逆线性映射是否总能将某个每个坐标均非零的向量映为每个坐标均非零的向量。原文还说明该问题与 Kahn 积和式秩猜想的联系。",
+      "statement": "设 $F$ 是任意满足 $|F|\\geq 4$ 的域，$n$ 是任意非负整数，$A\\in M_n(F)$ 是非奇异矩阵，即 $\\det A\\ne 0$。证明或否证存在向量 $x\\in F^n$，使得\n$$\\forall i\\in\\{1,\\ldots,n\\},\\qquad x_i\\ne 0\\quad\\text{且}\\quad (Ax)_i\\ne 0.$$\n\n论文将 Alon–Jaeger–Tarsi 猜想重述为猜想 27，其中记载猜想 26 蕴含猜想 27，Nagy 与 Pach 已证明充分大素数域上的情形。TrureTuring 的固定的三元素域 $\\mathbb F_3$ 上的反例否证了关于超图多项式界的猜想 4 与 28 的析取。猜想 27 的完整断言涵盖所有至少含四个元素的域，包括较小的有限域，本题以该完整断言为目标。",
+      "title": "Alon–Jaeger–Tarsi 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-022850-8160-AlonJaegerTarsiConjecture",
+  "review_scope": {
+    "boundary_cases": "The cardinal inequality admits exactly four elements and greater sizes. At dimension zero a unique empty vector exists and the coordinate condition is vacuous, so adding this trivial case preserves the usual positive-dimensional formulation.",
+    "correspondence": {
+      "conclusion": "There exists one x such that for every i both x i and (A.mulVec x) i are nonzero, as asserted by the source sentence.",
+      "correspondence": "The quantifier order is universal field, dimension and matrix, followed by hypotheses and a single existential coordinate function satisfying a universal conjunction. The source one-based indices and Lean zero-based indices enumerate the same finite coordinates.",
+      "definitions": "F is the field carrier with Field structure, Fin n indexes an arbitrary finite dimension, Matrix (Fin n) (Fin n) F represents square matrices, and finite vectors are functions Fin n → F.",
+      "hypotheses": "The inclusive cardinal bound (4 : Cardinal) ≤ Cardinal.mk F and determinant nonvanishing A.det ≠ 0 encode all explicit source hypotheses.",
+      "reviewer": "site-review-mQKjzNrl5SfKdhk0AtYTqnWsZ4qYyWH8jQdVfRcKmEw",
+      "scope": "Conjecture 27 is one standalone assertion. The related conjectures 4, 25, 26, 28 and 29 are independently stated in the paper. The sufficient-large-prime result covers a proper portion of the stated field domain.",
+      "source_statement": "The paper p. 19 Conjecture 27 asserts existence of a vector with all entries of itself and its matrix image nonzero for every field of cardinality at least four and every nonsingular matrix over it."
+    },
+    "dependencies": "The frozen input imports Mathlib and uses standard Field, Cardinal, Matrix.det, Matrix.mulVec, Fin and existential/universal binders. Upstream elaboration and proof validation remain with server and repository CI.",
+    "domains": "Arbitrary field carriers in the Lean Type universe, all natural-number dimensions, all square matrices over those carriers, and coordinate vectors over the same field. The cardinal comparison allows finite and infinite fields.",
+    "nonvacuity": "For the field with four elements, any positive-dimensional identity matrix meets the hypotheses, and the vector constantly one exhibits genuine admissible instances. No contradiction is inserted into any premise.",
+    "preparer": "site-publication-078831815bd2a04834f6f9e862cdc168a00edbd8",
+    "reviewer": "site-review-mQKjzNrl5SfKdhk0AtYTqnWsZ4qYyWH8jQdVfRcKmEw",
+    "source_sha256": "9bc12ac343d9ded5d45d2c5d039acedabeb7e68a8e1395c20f1aac4d346006b5",
+    "target_digest": "fde679c37288d5f64bda87ee6f3c4e74b9be6751246715d0e78ba1744ee8e5bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "François Jaeger",
+      "Michael Tarsi"
+    ],
+    "locator": "arXiv:2501.00157v2, end of Section 4, Conjecture 27, printed and PDF p. 19.",
+    "path": "README.md",
+    "prior_credit": "The conjecture is attributed to Noga Alon, François Jaeger, and Michael Tarsi. The fixed restatement is by the nine authors Marcin Anholcer, Bartłomiej Bosek, Grzegorz Gutowski, Michał Lasoń, Jakub Przybyło, Oriol Serra, Michał Tuczyński, Lluís Vena, and Mariusz Zając. Their reference [5] is the 1989 article by Alon and Tarsi. The paper credits János Nagy and Péter Pál Pach with solving the case of sufficiently large primes, referring to [20]. TrureTuring’s fixed counterexample over ZMod 3 gives the refutation for Conjectures 4 and 28.",
+    "revision": "078831815bd2a04834f6f9e862cdc168a00edbd8",
+    "sha256": "9bc12ac343d9ded5d45d2c5d039acedabeb7e68a8e1395c20f1aac4d346006b5"
+  },
+  "source_digest": "9bc12ac343d9ded5d45d2c5d039acedabeb7e68a8e1395c20f1aac4d346006b5",
+  "sources": {
+    "README.md": {
+      "sha256": "9bc12ac343d9ded5d45d2c5d039acedabeb7e68a8e1395c20f1aac4d346006b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Alon–Jaeger–Tarsi conjecture, restated as Conjecture 27 in arXiv:2501.00157v2, p. 19. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] (n : ℕ) (A : Matrix (Fin n) (Fin n) F),\n    (4 : Cardinal) ≤ Cardinal.mk F →\n    A.det ≠ 0 →\n    ∃ x : Fin n → F, ∀ i : Fin n, x i ≠ 0 ∧ (A.mulVec x) i ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "fde679c37288d5f64bda87ee6f3c4e74b9be6751246715d0e78ba1744ee8e5bd"
+  },
+  "target_id": "proposition"
+}

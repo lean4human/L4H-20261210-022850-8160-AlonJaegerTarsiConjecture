@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four elements meet the inclusive bound. Fields of two or three elements lie outside it, and infinite fields satisfy it as well.",
+      "clause": "field-cardinality",
+      "conclusion": "The witness is required only for field carriers satisfying the stated cardinal bound and for nonsingular matrices over those carriers.",
+      "definitions": "Cardinal.mk F denotes the cardinality of the field carrier, and the numeral four is interpreted in Cardinal.",
+      "dependencies": "Mathlib supplies Field, Cardinal and Cardinal.mk, supporting the stated field and size condition without a conjectural premise.",
+      "hypotheses": "The implication begins with (4 : Cardinal) ≤ Cardinal.mk F, expressing at least four distinct field elements without a finiteness condition.",
+      "nonvacuity": "The field of four elements and a one-by-one identity matrix satisfy the hypotheses, so the field premise admits genuine instances.",
+      "quantifiers": "The universal binder ∀ (F : Type) [Field F] ranges over field carriers and their field structures before selecting n, A or x.",
+      "scope_and_credit": "This is the first hypothesis in Conjecture 27, paper p. 19 lines 1014–1016, attributed in that paragraph to Alon, Jaeger and Tarsi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural-number dimension includes zero. Fin 0 has no indices and the empty vector satisfies all coordinate conditions.",
+      "clause": "finite-square-matrix",
+      "conclusion": "For each admitted matrix the conclusion chooses a vector of the same dimension, represented by a function on Fin n.",
+      "definitions": "Matrix (Fin n) (Fin n) F is an n-by-n array of field entries. The row and column index types have the same finite size.",
+      "dependencies": "Mathlib supplies Matrix, Fin and natural numbers. Using matching row and column index types makes determinant and mulVec well-typed mathematically.",
+      "hypotheses": "The matrix is restricted only by the subsequent determinant premise, while the field-size condition applies to the chosen field.",
+      "nonvacuity": "Every positive finite dimension admits an identity matrix over an admissible field and therefore actual nonsingular inputs.",
+      "quantifiers": "After choosing an arbitrary field, the universal binders choose every natural-number dimension n and every square matrix A of that dimension.",
+      "scope_and_credit": "Paper p. 19 says any nonsingular matrix over F, and the discussion at p. 18 lines 983–989 concerns finite n-by-n matrices. No fixed dimension is imposed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity matrix has determinant one in every dimension, including the empty square matrix under the standard empty-product convention.",
+      "clause": "nonsingularity",
+      "conclusion": "Only when the cardinality and determinant premises both hold must a single vector have the two coordinatewise nonvanishing properties.",
+      "definitions": "For a finite square matrix over a field, nonsingularity is equivalent to the determinant being nonzero, which is exactly A.det ≠ 0.",
+      "dependencies": "Mathlib provides Matrix.det for finite square matrices over a field. No bound on characteristic or entry pattern is introduced.",
+      "hypotheses": "The field structure and same finite row and column index sets justify the standard equivalence of determinant nonvanishing and invertibility.",
+      "nonvacuity": "At n = 1, the matrix with sole entry one is nonsingular over every field admitted by the cardinality premise.",
+      "quantifiers": "The determinant condition is a premise after the universal selection of F, n and A and before the existential choice of x.",
+      "scope_and_credit": "Nonsingularity is explicitly required by the source conjecture, p. 19 lines 1014–1016. Its conversion to determinant notation preserves this requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is a unique function from Fin 0 into F, so the existential requirement is satisfied for the empty coordinate set.",
+      "clause": "vector-witness",
+      "conclusion": "One vector x witnesses the claim for each admissible input. Its coordinates and the coordinates of A times that very vector must satisfy the conjunction.",
+      "definitions": "A vector in F to the n-th power is represented as a coordinate function from the finite index type Fin n into the scalar field F.",
+      "dependencies": "The ordinary Lean existential binder and function type express the finite vector witness directly, with no extra choice of lists or basis.",
+      "hypotheses": "The field-size and matrix determinant conditions are the full antecedent to the existence assertion and are independent of the selected witness.",
+      "nonvacuity": "A vector constantly equal to one witnesses the identity-matrix instance in each dimension over any eligible field.",
+      "quantifiers": "The existential vector is chosen after the universally quantified field, dimension and matrix and their two implication premises.",
+      "scope_and_credit": "The existence of a vector is the conclusion of Conjecture 27, lines 1015–1016. Submitting either a proof or a negation preserves the original assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the universal coordinate predicate holds vacuously. For positive dimensions every coordinate of each vector is individually constrained.",
+      "clause": "coordinatewise-nonvanishing",
+      "conclusion": "The conjunction demands x i ≠ 0 and (A.mulVec x) i ≠ 0 for every i, precisely all entries of x and Ax being nonzero.",
+      "definitions": "A.mulVec x forms the matrix times the column vector, with i-th entry the sum of A i j times x j over all j. Fin n reindexes the printed one-based coordinates.",
+      "dependencies": "Matrix.mulVec from Mathlib performs the row-by-column product in the stated order over the same field, with no hypothesis about symmetry.",
+      "hypotheses": "The ambient field and matrix size are the preceding choices, with determinant nonzero and field cardinality at least four.",
+      "nonvacuity": "At n = 1 with A equal to the identity and x equal to one, both nonzero-coordinate predicates hold and have concrete mathematical content.",
+      "quantifiers": "Every index is quantified universally inside the same existential witness. Both inequalities must hold at each index for that common x.",
+      "scope_and_credit": "The conclusion is the final sentence of Conjecture 27, p. 19. The fixed characteristic-three hypergraph counterexample has a different target and excluded field size.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "506935555f8bc7c8757d339558146a955aacc1791c7518424ee9f04d3625d7c4",
+  "repository": "lean4human/L4H-20261210-022850-8160-AlonJaegerTarsiConjecture",
+  "reviewer_operation": "site-review-mQKjzNrl5SfKdhk0AtYTqnWsZ4qYyWH8jQdVfRcKmEw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the full sentence of Conjecture 27 in the versioned paper (printed and PDF p. 19, local text lines 1014–1016) with both decoded publication statements, their assumptions, the frozen README and the complete Target.lean. Every source condition is covered by the five anchored clauses: arbitrary field and cardinality, arbitrary finite square matrix, nonsingularity, existence of one vector and universal coordinatewise nonvanishing of both it and its image. The determinant criterion and reindexing preserve mathematical meaning. The source asserts this implication for all admitted inputs. The paper’s implication from Conjecture 26 and the prime-field partial result provide context, while the fixed counterexample for Conjectures 4 and 28 belongs to a separate mathematical scope. The zero-dimensional instance is trivial and adds no obligation to the original positive-dimensional conjecture.",
+  "source_digest": "9bc12ac343d9ded5d45d2c5d039acedabeb7e68a8e1395c20f1aac4d346006b5",
+  "target_id": "proposition"
+}
