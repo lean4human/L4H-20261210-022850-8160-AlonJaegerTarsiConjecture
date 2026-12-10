@@ -24,6 +24,30 @@
           "value": "该猜想询问在至少含四个元素的域上，有限维向量空间的每个可逆线性映射是否都将某个所有坐标非零的向量映射为另一个所有坐标非零的向量。Anholcer 等记录了该猜想经由猜想 26 与矩阵积和式秩之间的联系。"
         }
       },
+      "review": {
+        "boundary_cases": "The cardinal inequality admits exactly four elements and greater sizes. At dimension zero a unique empty vector exists and the coordinate condition is vacuous, so adding this trivial case preserves the usual positive-dimensional formulation.",
+        "correspondence": {
+          "conclusion": "There exists one x such that for every i both x i and (A.mulVec x) i are nonzero, as asserted by the source sentence.",
+          "correspondence": "The quantifier order is universal field, dimension and matrix, followed by hypotheses and a single existential coordinate function satisfying a universal conjunction. The source one-based indices and Lean zero-based indices enumerate the same finite coordinates.",
+          "definitions": "F is the field carrier with Field structure, Fin n indexes an arbitrary finite dimension, Matrix (Fin n) (Fin n) F represents square matrices, and finite vectors are functions Fin n → F.",
+          "hypotheses": "The inclusive cardinal bound (4 : Cardinal) ≤ Cardinal.mk F and determinant nonvanishing A.det ≠ 0 encode all explicit source hypotheses.",
+          "reviewer": "site-review-mQKjzNrl5SfKdhk0AtYTqnWsZ4qYyWH8jQdVfRcKmEw",
+          "scope": "Conjecture 27 is one standalone assertion. The related conjectures 4, 25, 26, 28 and 29 are independently stated in the paper. The sufficient-large-prime result covers a proper portion of the stated field domain.",
+          "source_statement": "The paper p. 19 Conjecture 27 asserts existence of a vector with all entries of itself and its matrix image nonzero for every field of cardinality at least four and every nonsingular matrix over it."
+        },
+        "dependencies": "The frozen input imports Mathlib and uses standard Field, Cardinal, Matrix.det, Matrix.mulVec, Fin and existential/universal binders. Upstream elaboration and proof validation remain with server and repository CI.",
+        "domains": "Arbitrary field carriers in the Lean Type universe, all natural-number dimensions, all square matrices over those carriers, and coordinate vectors over the same field. The cardinal comparison allows finite and infinite fields.",
+        "evidence": {
+          "audit_sha256": "542f8460921905eda7d6492cf545c15b2d7e153414d352c204b7c72e7010ca37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "506935555f8bc7c8757d339558146a955aacc1791c7518424ee9f04d3625d7c4"
+        },
+        "nonvacuity": "For the field with four elements, any positive-dimensional identity matrix meets the hypotheses, and the vector constantly one exhibits genuine admissible instances. No contradiction is inserted into any premise.",
+        "preparer": "site-publication-078831815bd2a04834f6f9e862cdc168a00edbd8",
+        "reviewer": "site-review-mQKjzNrl5SfKdhk0AtYTqnWsZ4qYyWH8jQdVfRcKmEw",
+        "source_sha256": "9bc12ac343d9ded5d45d2c5d039acedabeb7e68a8e1395c20f1aac4d346006b5",
+        "target_digest": "fde679c37288d5f64bda87ee6f3c4e74b9be6751246715d0e78ba1744ee8e5bd"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -36,7 +60,7 @@
         "revision": "078831815bd2a04834f6f9e862cdc168a00edbd8",
         "sha256": "9bc12ac343d9ded5d45d2c5d039acedabeb7e68a8e1395c20f1aac4d346006b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fde679c37288d5f64bda87ee6f3c4e74b9be6751246715d0e78ba1744ee8e5bd"
     }
   }
